@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NutritionPlanVersion",
+  "type": "object",
+  "required": ["version_id", "plan_id", "version_number", "effective_from", "daily_calories_kcal", "protein_g", "fat_g", "carbs_g"],
+  "properties": {
+    "version_id": { "type": "string", "minLength": 1 },
+    "plan_id": { "type": "string", "minLength": 1 },
+    "version_number": { "type": "integer", "minimum": 1 },
+    "effective_from": { "type": "string", "minLength": 10 },
+    "effective_until": { "type": ["string", "null"] },
+    "daily_calories_kcal": { "type": "number", "minimum": 800 },
+    "protein_g": { "type": "number", "minimum": 0 },
+    "fat_g": { "type": "number", "minimum": 0 },
+    "carbs_g": { "type": "number", "minimum": 0 },
+    "fiber_g": { "type": ["number", "null"], "minimum": 0 },
+    "replaces_version_id": { "type": ["string", "null"] },
+    "change_reason": { "type": ["string", "null"] }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0.0",
+  "verified_at": "2026-12-07T21:46:00+03:30",
+  "skills": [
+    {
+      "name": "personal-trainer",
+      "source_repo": "https://github.com/npapatheodorou/personal-trainer-skill",
+      "source_path": "personal-trainer",
+      "commit_hash": "86e1797161ba266f1e1980d82ffcdabe60cde0d9",
+      "installed_path": ".agents/skills/personal-trainer",
+      "status": "verified",
+      "executable_scripts": [],
+      "network_calls": [],
+      "notes": "Pure Markdown references and assets. Adapted persistent path from coach-data/ to private/ canonical store."
+    },
+    {
+      "name": "fitness-nutrition",
+      "source_repo": "https://github.com/NousResearch/hermes-agent",
+      "source_path": "optional-skills/health/fitness-nutrition",
+      "commit_hash": "8d0bccf575fe78ecd3edae806019cd052b185c3f",
+      "installed_path": ".agents/skills/fitness-nutrition",
+      "status": "verified",
+      "executable_scripts": [
+        "scripts/body_calc.py",
+        "scripts/nutrition_search.py"
+      ],
+      "network_calls": [
+        "api.nal.usda.gov/fdc/v1 (generic food lookup only; never send PHI)",
+        "wger.de/api/v2 (generic exercise lookup documented in SKILL.md)"
+      ],
+      "notes": "body_calc.py verified offline (pure stdlib). nutrition_search.py audited; strictly restricted to generic food names."
+    },
+    {
+      "name": "fitness-plan-builder",
+      "source_repo": "https://github.com/arndiddi/fitness-plan-builder",
+      "source_path": ".",
+      "commit_hash": "d7bd0638c10999041c970e8a897a3314aea4053b",
+      "installed_path": ".agents/skills/fitness-plan-builder",
+      "status": "verified",
+      "executable_scripts": [],
+      "network_calls": [],
+      "notes": "Pure Markdown references and CSV/MD templates. Claude-specific UI notes adapted to Antigravity and local-first architecture."
+    },
+    {
+      "name": "persistent-memory",
+      "source_repo": "https://github.com/mthines/agent-skills",
+      "source_path": "skills/authoring/persistent-memory",
+      "commit_hash": "90f8cee1e279e418023b9ba45f038b48f4370e99",
+      "installed_path": ".agents/skills/persistent-memory",
+      "status": "verified",
+      "executable_scripts": [],
+      "network_calls": [],
+      "notes": "Pure Markdown rules and templates. Enforces consent preview, never-store list, and audit log; scoped to private/memory/."
+    },
+    {
+      "name": "memory-systems",
+      "source_repo": "https://github.com/agent-skills-hub/agent-skills-hub",
+      "source_path": "skills/memory-systems",
+      "commit_hash": "4de0019109da789611755d172270012cb3eabc4d",
+      "installed_path": ".agents/skills/memory-systems",
+      "status": "verified",
+      "executable_scripts": [],
+      "network_calls": [],
+      "notes": "Pure Markdown architecture guide. Applied temporal knowledge principles using local SQLite + JSONL without vector/graph DBs."
+    },
+    {
+      "name": "sqlalchemy",
+      "source_repo": "https://github.com/bm629/agent-skills",
+      "source_path": "skills/sqlalchemy",
+      "commit_hash": "7f3a7ecc18621deac40b5c366bcceeb84089d912",
+      "installed_path": ".agents/skills/sqlalchemy",
+      "status": "verified",
+      "executable_scripts": [],
+      "network_calls": [],
+      "notes": "Pure Markdown SQLAlchemy 2.x typed ORM guide. Verified compatible with SQLAlchemy 2.0.54 and Python 3.12.10."
+    },
+    {
+      "name": "project-memory",
+      "source_repo": "https://github.com/mymyanmarland/project-memory-skill",
+      "source_path": "skills/project-memory",
+      "commit_hash": "14265a6f5aeb12e41440dac823664845588e4d85",
+      "installed_path": ".agents/skills/project-memory",
+      "status": "verified",
+      "executable_scripts": [
+        "scripts/pm_init.py",
+        "scripts/pm_status.py",
+        "scripts/pm_check.py",
+        "scripts/pm_archive.py"
+      ],
+      "network_calls": [],
+      "notes": "All 4 Python scripts audited (stdlib only, no network calls). Used strictly for non-sensitive technical project memory."
+    },
+    {
+      "name": "obsidian-markdown",
+      "source_repo": "https://github.com/kepano/obsidian-skills",
+      "source_path": "plugins/obsidian/skills/obsidian-markdown",
+      "commit_hash": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
+      "installed_path": ".agents/skills/obsidian-markdown",
+      "status": "verified",
+      "executable_scripts": [],
+      "network_calls": [],
+      "notes": "Optional visualization skill from obsidian-skills. Pure Markdown syntax reference."
+    },
+    {
+      "name": "json-canvas",
+      "source_repo": "https://github.com/kepano/obsidian-skills",
+      "source_path": "plugins/obsidian/skills/json-canvas",
+      "commit_hash": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
+      "installed_path": ".agents/skills/json-canvas",
+      "status": "verified",
+      "executable_scripts": [],
+      "network_calls": [],
+      "notes": "Optional visualization skill from obsidian-skills. Pure JSON Canvas spec reference."
+    }
+  ]
+}

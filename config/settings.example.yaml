@@ -1,0 +1,21 @@
+# Non-sensitive configuration template
+project:
+  name: PTCoach
+  full_name: Personal Training Coach
+  language: fa
+  technical_language: en
+  timezone: Asia/Tehran
+  units: metric
+
+storage:
+  private_dir: private
+  canonical_events_dir: private/events
+  sqlite_path: private/database/health.sqlite
+  memory_dir: private/memory
+  encrypted_backups_dir: backups/encrypted
+
+sync:
+  enabled: false
+  require_private_repo: true
+  require_client_side_encryption: true
+  authorized_categories: []
