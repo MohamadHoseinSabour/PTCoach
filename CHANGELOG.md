@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07 — Verify private GitHub remote and persist Stage 2 consultation
+- Verified `MohamadHoseinSabour/PTCoach` visibility is now Private (HTTP 404 unauthenticated check).
+- Persisted Stage 2 consultation observations, assessment updates, and safety/nutrition hypotheses to `private/` (gitignored).
+
 ## 2026-12-07 — Confirm PTCoach identity and initialize local private store
 - Standardized project identity as `PTCoach` (Personal Training Coach) across configuration and technical documentation.
 - Initialized local `private/` canonical event store, SQLite projection, profile snapshot, and multi-layer personal memory after user consent (excluded from Git).
