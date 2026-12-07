@@ -5,20 +5,19 @@ PTCoach (Personal Training Coach) — local-first Personal Health Intelligence S
 User communication is in Persian (Farsi); technical artifacts are in English.
 
 ## Current status
-- Phase 0 (Environment & GitHub privacy): `MohamadHoseinSabour/PTCoach` verified **Private** on GitHub (unauthenticated API check returned HTTP 404).
-- Phase 1 (Skill audit & installation): Complete (9 workspace skills from 8 pinned repos verified in `config/skills.lock.json`).
-- Phase 2 (Core infrastructure): Committed locally (`f29cac2`); ready for non-sensitive push to private remote.
-- Phase 3 (Consultation & private persistence): Stage 2 recorded locally in `private/`; continuing Stage 3 consultation.
+- Phase 0–3: Complete (`MohamadHoseinSabour/PTCoach` verified Private; all 8 assessment categories sufficiently assessed in `private/`).
+- Phase 4–5: Plateau investigation, nutritional analysis, and Version 1 plans (`fp-v2`, `np-v1`, `wp-v1`) generated and stored locally in `private/`; local Markdown + SVG dashboard generated in `private/reports/`.
+- Phase 6 (Continuous improvement): Ready for Week 1 calibration and 2–3 week review cycle.
 
 ## Stack
 - Python 3.12.10, SQLite 3.49.1, SQLAlchemy 2.0.54, Pydantic 2.13.3, Cryptography 47.0.0, PyYAML 6.0.3, Pytest 8.4.2.
-- Encryption: Client-side AES-256-GCM + Scrypt KDF (external key file, `age`/`gpg` not installed).
+- Encryption: Client-side AES-256-GCM + Scrypt KDF (available locally; remote backup sync disabled per user preference, and plaintext health data remains strictly local in `private/`).
 - Skills: `.agents/skills/` (discovered automatically by Antigravity).
 
 ## Architecture
-- Single source of truth: canonical JSONL events + versioned plans -> rebuildable SQLite projection -> derived Markdown/profile views.
+- Single source of truth: canonical JSONL events + versioned plans -> rebuildable SQLite projection -> derived Markdown/SVG/profile views.
 - Strict separation between technical project memory (tracked in Git) and `private/` health data (gitignored).
 
 ## Known issues and blockers
-- Encrypted backup synchronization (`backups/encrypted/`) awaits user confirmation of external key setup (`~/.ptcoach/backup.key`) before pushing personal data backups to GitHub.
-- `gh`, `age`, and `gpg` CLIs are not installed in the current Windows environment; client-side encryption uses Python `cryptography` (AES-256-GCM).
+- User requested plaintext health summaries/charts on GitHub without encryption. Per `AGENTS.md` and `SECURITY.md`, `private/` remains strictly excluded from Git and no plaintext PHI is uploaded to GitHub; visual reports and SVG charts are generated locally under `private/reports/`.
+- `gh`, `age`, and `gpg` CLIs are not installed in the current Windows environment.

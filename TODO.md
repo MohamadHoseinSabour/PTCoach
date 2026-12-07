@@ -1,18 +1,17 @@
 # TODO
 
 ## In progress
-- Continue adaptive Persian consultation (Stage 3: anemia lab/medical confirmation, typical meal portions/protein, sleep & steps, gym schedule/experience, target goals).
-- Confirm client-side encrypted backup workflow with user now that `PTCoach` is Private on GitHub.
+- Monitor Week 1 calibration of 3-day Full Body program and transition to 3-meal portion-based nutrition plan.
 
 ## Blocked
-- Pushing encrypted personal data backups (awaiting user approval of encrypted backup key setup).
+- Remote synchronization of personal health records (user declined encryption; `AGENTS.md`/`SECURITY.md` prohibit plaintext health records on GitHub, so personal data stays strictly local in `private/`).
 
 ## Todo
-- Complete assessment categories and medical safety clearance before designing a gym program or calorie/fasting adjustments.
-- Push validated non-sensitive infrastructure and authorized encrypted backups to private `origin/main`.
+- Record morning fasted waist circumference when user measures it.
+- Log Week 1 gym calibration weights/RPE and review weight/energy/dizziness trend in 2–3 weeks.
 
 ## Done
-- Inspect workspace, Git configuration, Python environment, and verify `PTCoach` is Private on GitHub.
+- Inspect workspace, verify `PTCoach` is Private on GitHub, and push non-sensitive infrastructure.
 - Audit, install, and verify all required agent skills in `.agents/skills/` and `config/skills.lock.json`.
-- Implement repository structure, JSON schemas, SQLAlchemy 2.x temporal models, projection rebuild, memory manager, longitudinal analytics, AES-256-GCM encryption, privacy check script, and synthetic test suite.
-- Confirm `PTCoach` project identity, initialize `private/` local store, and persist Stage 1 & Stage 2 consultation records.
+- Implement schemas, SQLAlchemy 2.x temporal models, projection rebuild, memory manager, longitudinal queries, AES-256-GCM crypto, local SVG/Markdown dashboard generator, privacy checks, and synthetic tests.
+- Complete Stage 1–4 consultation, plateau/fasting analysis, and Version 1 plans locally in `private/`.

@@ -19,6 +19,7 @@ from src.analytics.queries import (
 from src.database.models import FastingProtocol, NutritionPlanVersion, WeightMeasurement, WorkoutPlanVersion
 from src.database.projection import create_sqlite_engine, rebuild_sqlite_from_events, reconstruct_current_profile
 from src.memory.manager import forget_entity_or_entry, update_current_context, write_memory_entry
+from src.reporting.dashboard import generate_private_dashboard
 from src.synchronization.crypto import decrypt_backup_to_directory, encrypt_directory_to_backup, generate_external_key
 from src.validation.records import CanonicalEvent, append_canonical_event, normalize_iso_timestamp, normalize_unit
 
@@ -288,3 +289,16 @@ def test_memory_consent_forget_and_encrypted_backup_restore(tmp_path: Path) -> N
 def test_gitignore_rules_present() -> None:
     repo_root = Path(__file__).resolve().parent.parent
     assert check_gitignore(repo_root) == []
+
+
+def test_dashboard_generation_uses_observed_data(tmp_path: Path) -> None:
+    events_dir = tmp_path / "events"
+    db_path = tmp_path / "db" / "health.sqlite"
+    reports_dir = tmp_path / "reports"
+    append_canonical_event(events_dir / "m.jsonl", _make_event("e1", "weight_recorded", "weight", "w1", "2026-08-01T08:00:00+03:30", {"value": 92.0, "unit": "kg"}))
+    append_canonical_event(events_dir / "m.jsonl", _make_event("e2", "weight_recorded", "weight", "w2", "2026-09-01T08:00:00+03:30", {"value": 85.0, "unit": "kg"}))
+    rebuild_sqlite_from_events(events_dir, db_path)
+    dash = generate_private_dashboard(db_path, reports_dir)
+    assert dash.exists()
+    assert (reports_dir / "weight-trend.svg").exists()
+    assert "85.0 kg" in dash.read_text(encoding="utf-8")

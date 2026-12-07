@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-07 — Add local reporting dashboard and complete Phase 5 v1 planning
+- Added `src/reporting/dashboard.py` to generate local Markdown dashboards and SVG trend charts strictly from observed records.
+- Added synthetic test coverage for local dashboard and SVG chart generation (`tests/test_core.py`).
+- Completed consultation intake and generated Version 1 nutrition, fasting, and 3-day training plans locally in `private/`.
+
+## 2026-12-07 — Complete Stage 3 consultation intake and assessment tracking
+- Persisted Stage 3 intake records, goal entry, and completed assessment checklist statuses locally in `private/` (gitignored).
+- Pushed non-sensitive infrastructure commits to verified private GitHub remote (`origin/main`).
+
 ## 2026-12-07 — Verify private GitHub remote and persist Stage 2 consultation
 - Verified `MohamadHoseinSabour/PTCoach` visibility is now Private (HTTP 404 unauthenticated check).
 - Persisted Stage 2 consultation observations, assessment updates, and safety/nutrition hypotheses to `private/` (gitignored).
