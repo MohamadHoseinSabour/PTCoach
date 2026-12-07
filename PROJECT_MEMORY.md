@@ -6,8 +6,8 @@ User communication is in Persian (Farsi); technical artifacts are in English.
 
 ## Current status
 - Phase 0–3: Complete (`MohamadHoseinSabour/PTCoach` verified Private; all 8 assessment categories sufficiently assessed in `private/`).
-- Phase 4–5: Plateau hypothesis refined (`hyp-weekly-calorie-averaging-and-cooking-oils`); Nutrition Plan revised cleanly to version 2 (`np-v2`, preserving `np-v1`) alongside `fp-v2` and `wp-v1` in `private/`; local dashboard regenerated in `private/reports/`.
-- Phase 6 (Continuous improvement): Active monitoring for Week 1 calibration and 2–3 week review cycle.
+- Phase 4–5: Completed comprehensive plan & workflow review; upgraded workout plan to solo-safe `wp-v2` (preserving `wp-v1`), maintained `np-v2` + `fp-v2`, and generated local Persian cheat sheet & SVG dashboard in `private/reports/`.
+- Phase 6 (Continuous improvement): Ready for Week 1 gym calibration and 2–3 week review cycle.
 
 ## Stack
 - Python 3.12.10, SQLite 3.49.1, SQLAlchemy 2.0.54, Pydantic 2.13.3, Cryptography 47.0.0, PyYAML 6.0.3, Pytest 8.4.2.

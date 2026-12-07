@@ -1,12 +1,8 @@
 # Changelog
 
-## 2026-12-07 — Add Persian RTL local HTML/Markdown dashboard and README jump links
-- Extended `src/reporting/dashboard.py` to generate a self-contained RTL Persian `private/reports/dashboard.html` with smooth-scroll navigation buttons alongside Persian `private/reports/dashboard.md`.
-- Added quick-jump navigation links to the English `README.md` (zero PHI).
-
-## 2026-12-07 — Redesign GitHub README and add README maintenance rule
-- Redesigned `README.md` with shields.io badges, Mermaid architecture flowchart, skill manifest table, repository tree, and quick-start verification commands (zero PHI).
-- Added mandatory `README.md` synchronization rule to `AGENTS.md` and `TODO.md` for future technical updates.
+## 2026-12-07 — Audit plans and upgrade workout plan to solo-safe v2
+- Audited nutrition, workout, and tracking workflow; preserved `wp-v1` and upgraded local workout plan to `wp-v2` (solo-safe machines/dumbbells/cables without barbell bench press or deadlifts).
+- Added local Persian quick-reference sheet under `private/reports/current-plan-fa.md` (gitignored).
 
 ## 2026-12-07 — Revise nutrition plan to v2 preserving v1 history
 - Refined plateau hypothesis and versioned the local nutrition plan to v2 (`private/nutrition/plans/np-v2.json`, preserving v1) without modifying non-sensitive repository boundaries.
