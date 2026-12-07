@@ -301,4 +301,6 @@ def test_dashboard_generation_uses_observed_data(tmp_path: Path) -> None:
     dash = generate_private_dashboard(db_path, reports_dir)
     assert dash.exists()
     assert (reports_dir / "weight-trend.svg").exists()
+    assert (reports_dir / "dashboard.html").exists()
     assert "85.0 kg" in dash.read_text(encoding="utf-8")
+    assert "scrollIntoView" in (reports_dir / "dashboard.html").read_text(encoding="utf-8")

@@ -12,6 +12,15 @@
 
 *Structured temporal memory · Reproducible nutrition & training versioning · Zero plaintext PHI in Git*
 
+<p>
+  <a href="#-what-is-ptcoach">Overview</a> ·
+  <a href="#️-system-architecture">Architecture</a> ·
+  <a href="#-installed-agent-skills">Skills</a> ·
+  <a href="#-repository-structure">Structure</a> ·
+  <a href="#-quick-start--verification">Quick Start</a> ·
+  <a href="#️-safety--maintenance-policy">Safety</a>
+</p>
+
 </div>
 
 ---

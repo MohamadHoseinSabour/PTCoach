@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07 — Add Persian RTL local HTML/Markdown dashboard and README jump links
+- Extended `src/reporting/dashboard.py` to generate a self-contained RTL Persian `private/reports/dashboard.html` with smooth-scroll navigation buttons alongside Persian `private/reports/dashboard.md`.
+- Added quick-jump navigation links to the English `README.md` (zero PHI).
+
 ## 2026-12-07 — Redesign GitHub README and add README maintenance rule
 - Redesigned `README.md` with shields.io badges, Mermaid architecture flowchart, skill manifest table, repository tree, and quick-start verification commands (zero PHI).
 - Added mandatory `README.md` synchronization rule to `AGENTS.md` and `TODO.md` for future technical updates.
