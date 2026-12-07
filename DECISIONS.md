@@ -1,5 +1,11 @@
 # Technical Decisions
 
+## 2026-12-07 — Build zero-PHI mobile-first static companion in site/ with browser localStorage
+- **Decision**: Add a mobile-first RTL Persian static web app under `site/` with `.github/workflows/pages.yml`, storing all personal workout loads, checks, timers, and user-entered logs exclusively in browser `localStorage`, and bundling 12 verified Wikimedia Commons exercise images locally under `site/assets/exercises/`.
+- **Reason**: User requested a mobile-first GitHub Pages companion with quick shortcuts, browser persistence, and exercise media references, while `AGENTS.md` and `SECURITY.md` prohibit publishing plaintext personal health records on GitHub or GitHub Pages.
+- **Alternatives**: Including personal measurements in static HTML (violates privacy policy) or hotlinking Wikimedia URLs directly (caused HTTP 429 rate limits).
+- **Consequences**: `site/` is fast, offline-friendly for images, strictly non-sensitive, and ready for Pages deployment if user's GitHub plan permits Pages on private repos.
+
 ## 2026-12-07 — Confirm project name PTCoach and enforce private-repo / encryption policy
 - **Decision**: Standardize project name as `PTCoach` (Personal Training Coach) in the existing workspace. Store personal health records locally in `private/` (gitignored) and block remote push of health backups while `origin` remains public and plaintext sync is unapproved.
 - **Reason**: User confirmed `PTCoach` naming and consented to persistence, while `origin` is currently public on GitHub. Pushing unencrypted health data to a public repository violates `SECURITY.md` and `AGENTS.md`.

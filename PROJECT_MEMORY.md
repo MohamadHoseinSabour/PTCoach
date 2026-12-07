@@ -6,18 +6,18 @@ User communication is in Persian (Farsi); technical artifacts are in English.
 
 ## Current status
 - Phase 0–3: Complete (`MohamadHoseinSabour/PTCoach` verified Private; all 8 assessment categories sufficiently assessed in `private/`).
-- Phase 4–5: Updated active protocol to structured 16:8 IF (`fp-v3`) + affordable household-staple calorie-deficit plan (`np-v4`, preserving `np-v1`..`np-v3` and `fp-v1`..`fp-v2`) alongside solo-safe `wp-v2` in `private/`; local Persian plan & HTML/Markdown dashboards updated in `private/reports/`.
+- Phase 4–5: Active plans `fp-v3`, `np-v4`, and `wp-v2` stored in `private/`; mobile-first static companion web app (`site/`) added with zero PHI, `localStorage` persistence, quick section shortcuts, scroll-to-top, and 12 verified Wikimedia Commons exercise images.
 - Phase 6 (Continuous improvement): Ready for Week 1 gym calibration and 2–3 week review cycle.
 
 ## Stack
 - Python 3.12.10, SQLite 3.49.1, SQLAlchemy 2.0.54, Pydantic 2.13.3, Cryptography 47.0.0, PyYAML 6.0.3, Pytest 8.4.2.
-- Encryption: Client-side AES-256-GCM + Scrypt KDF (available locally; remote backup sync disabled per user preference, and plaintext health data remains strictly local in `private/`).
-- Skills: `.agents/skills/` (discovered automatically by Antigravity).
+- Frontend (`site/`): Vanilla mobile-first RTL HTML/CSS/JS with `localStorage`, inspired by `design-taste-frontend` (`taste-skill`), deployable via `.github/workflows/pages.yml`.
+- Skills: `.agents/skills/` (10 audited skills pinned in `config/skills.lock.json`).
 
 ## Architecture
-- Single source of truth: canonical JSONL events + versioned plans -> rebuildable SQLite projection -> derived Markdown/SVG/profile views.
-- Strict separation between technical project memory (tracked in Git) and `private/` health data (gitignored).
+- Single source of truth: canonical JSONL events + versioned plans -> rebuildable SQLite projection -> derived Markdown/SVG/HTML views (`private/reports/`).
+- `site/` contains strictly generic non-PHI templates + browser-only `localStorage`; `private/` stays gitignored.
 
 ## Known issues and blockers
-- User requested plaintext health summaries/charts on GitHub without encryption. Per `AGENTS.md` and `SECURITY.md`, `private/` remains strictly excluded from Git and no plaintext PHI is uploaded to GitHub; visual reports and SVG charts are generated locally under `private/reports/`.
+- GitHub Pages on a Private repository requires GitHub Pro/Enterprise (or user enabling `Settings -> Pages -> Source: GitHub Actions` if available on their plan), and Pages URLs are publicly reachable unless enterprise access controls apply; therefore zero personal health data is included in `site/`.
 - `gh`, `age`, and `gpg` CLIs are not installed in the current Windows environment.

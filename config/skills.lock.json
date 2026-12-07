@@ -111,6 +111,17 @@
       "executable_scripts": [],
       "network_calls": [],
       "notes": "Optional visualization skill from obsidian-skills. Pure JSON Canvas spec reference."
+    },
+    {
+      "name": "design-taste-frontend",
+      "source_repo": "https://github.com/leonxlnx/taste-skill",
+      "source_path": "skills/taste-skill",
+      "commit_hash": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "installed_path": ".agents/skills/design-taste-frontend",
+      "status": "verified",
+      "executable_scripts": [],
+      "network_calls": [],
+      "notes": "Installed core SKILL.md, references/, and library/ (omitted 35MB demo assets). Applied mobile-first tokens and contrast rules for site/."
     }
   ]
 }

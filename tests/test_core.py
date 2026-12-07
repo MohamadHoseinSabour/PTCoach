@@ -304,3 +304,18 @@ def test_dashboard_generation_uses_observed_data(tmp_path: Path) -> None:
     assert (reports_dir / "dashboard.html").exists()
     assert "85.0 kg" in dash.read_text(encoding="utf-8")
     assert "scrollIntoView" in (reports_dir / "dashboard.html").read_text(encoding="utf-8")
+
+
+def test_site_exercise_assets_exist_and_no_private_dir_bundled() -> None:
+    import re
+    repo_root = Path(__file__).resolve().parent.parent
+    site_dir = repo_root / "site"
+    assert (site_dir / "index.html").is_file()
+    assert (site_dir / "styles.css").is_file()
+    app_js = (site_dir / "app.js").read_text(encoding="utf-8")
+    imgs = re.findall(r'img:\s*"(assets/exercises/[^"]+)"', app_js)
+    assert len(imgs) == 12
+    for rel in imgs:
+        asset = site_dir / rel
+        assert asset.is_file() and asset.stat().st_size > 0, f"Missing exercise asset: {rel}"
+    assert not (site_dir / "private").exists()

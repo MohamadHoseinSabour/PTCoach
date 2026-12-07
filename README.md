@@ -77,6 +77,7 @@ All workspace skills are audited, installed under [`.agents/skills/`](./.agents/
 | **`sqlalchemy`** | SQLAlchemy 2.x typed ORM (`DeclarativeBase`, `Mapped`, foreign-key enforcement) |
 | **`project-memory`** | Non-sensitive technical continuity (`PROJECT_MEMORY.md`, `DECISIONS.md`, `TODO.md`, `CHANGELOG.md`) |
 | **`obsidian-markdown`** & **`json-canvas`** | Optional local report formatting and visual knowledge graphs |
+| **`design-taste-frontend`** | Mobile-first UI system, clean contrast tokens, and browser verification principles for `site/` |
 
 ---
 
@@ -106,9 +107,12 @@ PTCoach/
 │   └── synchronization/       # Client-side AES-256-GCM + Scrypt backup & restore
 ├── scripts/
 │   └── check_privacy.py       # Guards .gitignore rules and scans tracked files for secrets
+├── site/                      # Mobile-first static web companion (zero PHI; browser localStorage only)
 ├── tests/
 │   └── test_core.py           # Synthetic-only automated test suite (pytest)
-└── .github/workflows/ci.yml   # Automated CI: privacy check, project-memory check, and pytest
+└── .github/workflows/
+    ├── ci.yml                 # Automated CI: privacy check, project-memory check, and pytest
+    └── pages.yml              # GitHub Pages deployment workflow for site/ (zero private data)
 ```
 
 > [!IMPORTANT]

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — Add mobile-first web companion and audit design-taste-frontend skill
+- Audited and installed `design-taste-frontend` (`leonxlnx/taste-skill`) into `.agents/skills/design-taste-frontend/` and pinned its commit in `config/skills.lock.json`.
+- Built mobile-first RTL web companion under `site/` (`index.html`, `styles.css`, `app.js`) with section shortcuts, scroll-to-top, rest & 16:8 fasting timers, browser `localStorage` persistence, and 12 locally bundled Wikimedia Commons exercise illustrations + YouTube tutorial links (strictly zero PHI).
+- Added `.github/workflows/pages.yml`, updated `README.md`, `PROJECT_MEMORY.md`, `DECISIONS.md`, and added asset verification test in `tests/test_core.py`.
+
 ## 2026-12-07 — Adapt nutrition plan to accessible everyday staples (np-v4)
 - Updated local nutrition plan to `np-v4` (preserving `np-v1`..`np-v3`) using accessible household staples and stricter weekly calorie-leak controls, and regenerated `private/reports/` (gitignored).
 
