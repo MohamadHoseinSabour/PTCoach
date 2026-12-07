@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-07 — Revise nutrition plan to v2 preserving v1 history
+- Refined plateau hypothesis and versioned the local nutrition plan to v2 (`private/nutrition/plans/np-v2.json`, preserving v1) without modifying non-sensitive repository boundaries.
+
 ## 2026-12-07 — Add local reporting dashboard and complete Phase 5 v1 planning
 - Added `src/reporting/dashboard.py` to generate local Markdown dashboards and SVG trend charts strictly from observed records.
 - Added synthetic test coverage for local dashboard and SVG chart generation (`tests/test_core.py`).
