@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — Redesign site/ to minimal Obsidian-Dark + Ember-Orange UI
+- Redesigned `site/` (`index.html`, `styles.css`, `app.js`) with a minimal `#08080a` dark-mode aesthetic, `#f97316` ember-orange radial fasting ring & subtle ambient glow, glass bottom dock, and segmented timer hub.
+- Removed all inline exercise images from `site/assets/exercises/` and linked every exercise directly to its verified `WeightTraining.Guide` tutorial page and YouTube form search.
+- Updated `tests/test_core.py`, `PROJECT_MEMORY.md`, and `README.md`.
+
 ## 2026-12-07 — Add mobile-first web companion and audit design-taste-frontend skill
 - Audited and installed `design-taste-frontend` (`leonxlnx/taste-skill`) into `.agents/skills/design-taste-frontend/` and pinned its commit in `config/skills.lock.json`.
 - Built mobile-first RTL web companion under `site/` (`index.html`, `styles.css`, `app.js`) with section shortcuts, scroll-to-top, rest & 16:8 fasting timers, browser `localStorage` persistence, and 12 locally bundled Wikimedia Commons exercise illustrations + YouTube tutorial links (strictly zero PHI).

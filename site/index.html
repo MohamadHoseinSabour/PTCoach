@@ -3,229 +3,227 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>PTCoach — همراه هوشمند تمرین و تغذیه</title>
+  <title>PTCoach — همراه تمرین و تغذیه</title>
   <meta name="description" content="برنامه تمرین تک‌نفره ایمن، راهنمای فستینگ ۱۶:۸ با غذاهای روزمره و ثبت پیشرفت در حافظه مرورگر" />
-  <meta name="theme-color" content="#0d7480" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d7480'/><text x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='bold' fill='white'>PT</text></svg>" />
+  <meta name="theme-color" content="#08080a" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2308080a'/><circle cx='16' cy='16' r='7' fill='%23f97316'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="ambient-glow" aria-hidden="true"></div>
   <a class="skip-link" href="#top">پرش به محتوا</a>
 
-  <header class="nav" id="header">
-    <div class="wrap nav__inner">
-      <a href="#top" class="brand" aria-label="PTCoach">
-        <span class="brand__mark" aria-hidden="true">PT</span>
-        <span class="brand__name">PTCoach</span>
+  <header class="header">
+    <div class="wrap header__top">
+      <a href="#top" class="brand">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span class="brand__text">PTCoach</span>
       </a>
-      <div class="nav__actions">
-        <span id="navFastBadge" class="pill pill--muted">فست غیرفعال</span>
-        <button type="button" id="themeToggle" class="icon-btn" aria-label="تغییر تم روشن و تاریک" title="تغییر تم">
-          <span id="themeIcon">🌙</span>
-        </button>
-      </div>
+      <span id="navFastBadge" class="status-pill">فست آماده</span>
     </div>
 
-    <nav class="shortcut-strip" aria-label="دسترسی سریع بخش‌ها">
-      <div class="wrap shortcut-strip__inner">
-        <a href="#overview" class="chip is-active" data-jump="overview">خلاصه و تایمر</a>
-        <a href="#session-a" class="chip" data-jump="session-a">جلسه A</a>
-        <a href="#session-b" class="chip" data-jump="session-b">جلسه B</a>
-        <a href="#nutrition" class="chip" data-jump="nutrition">تغذیه ۱۶:۸</a>
-        <a href="#tracker" class="chip" data-jump="tracker">ثبت وزن و یادداشت</a>
+    <nav class="shortcuts" aria-label="شورتکات بخش‌ها">
+      <div class="wrap shortcuts__track">
+        <a href="#overview" class="shortcut is-active" data-jump="overview">تایمر</a>
+        <a href="#session-a" class="shortcut" data-jump="session-a">جلسه A</a>
+        <a href="#session-b" class="shortcut" data-jump="session-b">جلسه B</a>
+        <a href="#nutrition" class="shortcut" data-jump="nutrition">تغذیه ۱۶:۸</a>
+        <a href="#tracker" class="shortcut" data-jump="tracker">ثبت وزن</a>
       </div>
     </nav>
   </header>
 
-  <main id="top" class="wrap main-content">
-    <!-- Overview & Live Timers -->
+  <main id="top" class="wrap main">
+    <!-- Hero / Minimal Dual Timer Hub -->
     <section id="overview" class="section">
-      <div class="hero-card">
-        <div class="hero-card__head">
-          <div>
-            <p class="eyebrow">برنامه فعال • نسخه ایمن و موبایل‌فرست</p>
-            <h1 class="hero-title">همراه روزانه باشگاه و تغذیه</h1>
-            <p class="hero-sub">تمام تیک‌ها، وزنه‌های باشگاه، تایمرها و نمودار وزن شما فقط در <strong>حافظه همین مرورگر</strong> ذخیره می‌شوند و هیچ داده شخصی در اینترنت ارسال نمی‌شود.</p>
+      <div class="hero">
+        <div class="hero__intro">
+          <span class="tag">MOBILE COMPANION · LOCAL STORAGE</span>
+          <h1 class="hero__title">تمرین ایمن، تغذیه ساده</h1>
+          <p class="hero__desc">وزنه‌ها، ست‌ها و پیشرفت شما فقط در مرورگر همین دستگاه ذخیره می‌شوند.</p>
+        </div>
+
+        <div class="hub-card">
+          <div class="segmented" role="tablist" aria-label="انتخاب تایمر">
+            <button type="button" class="seg-btn is-active" data-tab="fast" role="tab" aria-selected="true">فست ۱۶:۸</button>
+            <button type="button" class="seg-btn" data-tab="rest" role="tab" aria-selected="false">استراحت بین ست</button>
+          </div>
+
+          <!-- Fasting Panel -->
+          <div id="tab-fast" class="hub-panel">
+            <div class="ring-wrap">
+              <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring-bg" cx="60" cy="60" r="52" />
+                <circle class="ring-fg" id="fastRing" cx="60" cy="60" r="52" />
+              </svg>
+              <div class="ring-center">
+                <span class="ring-time mono" id="fastElapsed">00:00:00</span>
+                <span class="ring-sub" id="fastPercent">0% از ۱۶ ساعت</span>
+              </div>
+            </div>
+            <p class="hub-status" id="fastStatusText">پنجره پیشنهادی: ۱۲:۳۰ تا ۲۰:۳۰</p>
+            <div class="btn-group">
+              <button type="button" id="fastToggleBtn" class="btn btn--glow">شروع فست</button>
+              <button type="button" id="fastResetBtn" class="btn btn--subtle">ریست</button>
+            </div>
+          </div>
+
+          <!-- Rest Timer Panel -->
+          <div id="tab-rest" class="hub-panel is-hidden">
+            <div class="rest-center">
+              <span class="rest-label" id="restTargetBadge">آماده استراحت</span>
+              <div class="rest-time mono" id="restDisplay">02:00</div>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="preset-btn" data-rest="60">60s</button>
+              <button type="button" class="preset-btn" data-rest="75">75s</button>
+              <button type="button" class="preset-btn" data-rest="90">90s</button>
+              <button type="button" class="preset-btn" data-rest="120">120s</button>
+              <button type="button" id="restStopBtn" class="preset-btn preset-btn--stop">توقف</button>
+            </div>
           </div>
         </div>
 
-        <div class="overview-grid">
-          <!-- 16:8 Fasting Widget -->
-          <div class="panel" id="fastingWidget">
-            <div class="panel__top">
-              <span class="label">تایمر فستینگ ۱۶:۸</span>
-              <span class="mono badge" id="fastWindowLabel">۱۲:۳۰ – ۲۰:۳۰</span>
-            </div>
-            <div class="timer-display mono" id="fastElapsed">00:00:00</div>
-            <div class="progress-track" aria-hidden="true">
-              <div class="progress-fill" id="fastProgress"></div>
-            </div>
-            <p class="muted small" id="fastStatusText">برای شروع یا ثبت زمان آخرین وعده، دکمه زیر را بزنید.</p>
-            <div class="btn-row">
-              <button type="button" id="fastToggleBtn" class="btn btn--primary">شروع فست جدید</button>
-              <button type="button" id="fastResetBtn" class="btn btn--secondary">ریست</button>
-            </div>
-          </div>
-
-          <!-- Rest Timer Widget -->
-          <div class="panel" id="restWidget">
-            <div class="panel__top">
-              <span class="label">تایمر استراحت بین ست</span>
-              <span class="mono badge" id="restTargetBadge">آماده</span>
-            </div>
-            <div class="timer-display mono" id="restDisplay">02:00</div>
-            <div class="btn-row btn-row--wrap">
-              <button type="button" class="btn btn--secondary btn--sm" data-rest="60">۶۰ ثانیه</button>
-              <button type="button" class="btn btn--secondary btn--sm" data-rest="75">۷۵ ثانیه</button>
-              <button type="button" class="btn btn--secondary btn--sm" data-rest="90">۹۰ ثانیه</button>
-              <button type="button" class="btn btn--secondary btn--sm" data-rest="120">۲ دقیقه</button>
-              <button type="button" id="restStopBtn" class="btn btn--ghost btn--sm">توقف</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="safety-banner">
-          <strong>یادآوری ایمنی تمرین تک‌نفره:</strong> هفته اول با وزنه‌های سبک‌تر و ۲ تا ۳ تکرار ذخیره شروع کنید. اگر در طول تمرین احساس سرگیجه یا ضعف داشتید، فوراً بنشینید و تمرین را متوقف کنید.
-        </div>
+        <p class="safety-line">
+          <span class="dot-warn" aria-hidden="true"></span>
+          تمرین تک‌نفره با هفته ۱ سبک (۲–۳ تکرار ذخیره)؛ در صورت سرگیجه تمرین را متوقف کنید.
+        </p>
       </div>
     </section>
 
-    <!-- Workout Session A -->
+    <!-- Session A -->
     <section id="session-a" class="section">
-      <div class="section__head">
+      <div class="sec-head">
         <div>
-          <span class="eyebrow">فول‌بادی تک‌نفره • روز اول</span>
-          <h2 class="section__title">جلسه A — قدرت و ایمنی بالاتنه و پا</h2>
+          <span class="tag">FULL BODY · DAY 1</span>
+          <h2 class="sec-title">جلسه A</h2>
         </div>
-        <div class="section__meta">
-          <span class="mono badge" id="progressA">0 / 6 تکمیل</span>
-          <button type="button" class="btn btn--ghost btn--sm" data-reset-session="A">پاک کردن تیک‌های امروز</button>
+        <div class="sec-actions">
+          <span class="counter mono" id="progressA">0/6</span>
+          <button type="button" class="text-btn" data-reset-session="A">ریست تیک‌ها</button>
         </div>
       </div>
-      <div id="gridA" class="exercise-grid"></div>
+      <div id="gridA" class="ex-list"></div>
     </section>
 
-    <!-- Workout Session B -->
+    <!-- Session B -->
     <section id="session-b" class="section">
-      <div class="section__head">
+      <div class="sec-head">
         <div>
-          <span class="eyebrow">فول‌بادی تک‌نفره • روز دوم</span>
-          <h2 class="section__title">جلسه B — زنجیره خلفی، پشت و سرشانه</h2>
+          <span class="tag">FULL BODY · DAY 2</span>
+          <h2 class="sec-title">جلسه B</h2>
         </div>
-        <div class="section__meta">
-          <span class="mono badge" id="progressB">0 / 6 تکمیل</span>
-          <button type="button" class="btn btn--ghost btn--sm" data-reset-session="B">پاک کردن تیک‌های امروز</button>
+        <div class="sec-actions">
+          <span class="counter mono" id="progressB">0/6</span>
+          <button type="button" class="text-btn" data-reset-session="B">ریست تیک‌ها</button>
         </div>
       </div>
-      <div id="gridB" class="exercise-grid"></div>
+      <div id="gridB" class="ex-list"></div>
     </section>
 
-    <!-- Nutrition & Daily Checklist -->
+    <!-- Nutrition 16:8 -->
     <section id="nutrition" class="section">
-      <div class="section__head">
+      <div class="sec-head">
         <div>
-          <span class="eyebrow">پنجره ۱۶:۸ • غذاهای ساده و در دسترس خانه</span>
-          <h2 class="section__title">برنامه تغذیه و چک‌لیست روزانه</h2>
+          <span class="tag">16:8 · EVERYDAY STAPLES</span>
+          <h2 class="sec-title">تغذیه ساده و چک‌لیست</h2>
         </div>
-        <button type="button" id="resetDailyBtn" class="btn btn--ghost btn--sm">شروع روز جدید</button>
+        <button type="button" id="resetDailyBtn" class="text-btn">روز جدید</button>
       </div>
 
-      <div class="nutrition-layout">
-        <div class="panel">
-          <h3 class="card-title">قالب ۲ وعده با مواد همیشگی خانه</h3>
-          <ul class="meal-list">
-            <li>
-              <span class="meal-tag">وعده ۱ • ۱۲:۳۰ تا ۱۴:۰۰</span>
-              <strong>ناهار خانوادگی اصلاح‌شده</strong>
-              <p>اول ۱ بشقاب سالاد یا سبزی بخورید؛ برنج روی ۵–۶ قاشق (یا ۱.۵ کف دست نان)؛ روغن خورش/سرخ‌کردنی را نکشید. اگر غذا گوشت جدا ندارد (مثل استانبولی)، ۱–۲ تخم‌مرغ آب‌پز یا ۱ کاسه ماست معمولی کنارش بگذارید.</p>
-            </li>
-            <li>
-              <span class="meal-tag">عصر • کنترل کالری</span>
-              <strong>میان‌وعده محدود</strong>
-              <p>فقط ۱ میوه؛ در صورت مصرف مغز یا خرما، مجموع روز را به حداکثر ۶–۸ عدد بادام/گردو یا ۱–۲ خرما محدود کنید.</p>
-            </li>
-            <li>
-              <span class="meal-tag">وعده ۲ • ۱۹:۰۰ تا ۲۰:۳۰</span>
-              <strong>شام ساده و کم‌کالری پُرپروتئین</strong>
-              <p>یکی از این گزینه‌ها: ۳ تخم‌مرغ (آب‌پز/املت کم‌روغن) + ۱ کف دست نان و سبزی | ۱ کاسه عدسی یا خوراک لوبیا + ۱–۲ تخم‌مرغ | پنیر معمولی + ۲ تخم‌مرغ + نان و گوجه/خیار | ۱ کاسه ماست معمولی + ۲–۳ تخم‌مرغ.</p>
-            </li>
-            <li>
-              <span class="meal-tag">قانون هفته • ۱ وعده بیرون</span>
-              <strong>مدیریت شام بیرون / پیتزا</strong>
-              <p>فقط ۱ وعده شام در هفته آزاد است؛ در همان روز ناهار را سبک‌تر و پُرپروتئین بخورید و عصر مغز/خرما نخورید (مثلاً ۲–۳ اسلایس پیتزا با سالاد و بدون نوشابه قندی).</p>
-            </li>
-          </ul>
+      <div class="split-grid">
+        <div class="card">
+          <h3 class="card-head">چارچوب ۲ وعده خانه</h3>
+          <div class="rule-stack">
+            <div class="rule-item">
+              <span class="rule-time mono">12:30 – 14:00</span>
+              <strong>ناهار خانوادگی</strong>
+              <p>اول سالاد/سبزی؛ برنج ۵–۶ قاشق؛ روغن خورش/سرخ‌کردنی گرفته شود. اگر گوشت جدا ندارد (مثل استانبولی)، ۱–۲ تخم‌مرغ آب‌پز یا ۱ کاسه ماست معمولی اضافه کنید.</p>
+            </div>
+            <div class="rule-item">
+              <span class="rule-time mono">عصر</span>
+              <strong>کنترل میان‌وعده</strong>
+              <p>۱ میوه؛ مغز و خرما در کل روز حداکثر ۶–۸ بادام/گردو یا ۱–۲ خرما.</p>
+            </div>
+            <div class="rule-item">
+              <span class="rule-time mono">19:00 – 20:30</span>
+              <strong>شام ساده پُرپروتئین</strong>
+              <p>۳ تخم‌مرغ با گوجه و ۱ کف دست نان | عدسی/لوبیا + ۱–۲ تخم‌مرغ | پنیر + ۲ تخم‌مرغ + نان | ماست معمولی + ۲–۳ تخم‌مرغ یا مرغ مانده.</p>
+            </div>
+            <div class="rule-item">
+              <span class="rule-time mono">۱ بار در هفته</span>
+              <strong>شام بیرون / پیتزا</strong>
+              <p>ناهار همان روز سبک و پُرپروتئین باشد؛ عصر بدون مغز/خرما؛ شام آزاد متعادل (مثل ۲–۳ اسلایس پیتزا + سالاد، بدون نوشابه).</p>
+            </div>
+          </div>
         </div>
 
-        <div class="panel">
-          <h3 class="card-title">چک‌لیست روزانه (ذخیره خودکار در مرورگر)</h3>
-          <div id="dailyChecklist" class="checklist"></div>
+        <div class="card">
+          <h3 class="card-head">چک‌لیست امروز</h3>
+          <div id="dailyChecklist" class="check-stack"></div>
 
-          <div class="water-box">
-            <div class="water-box__head">
-              <span class="label">لیوان آب امروز</span>
-              <span class="mono badge"><span id="waterCount">0</span> / 10</span>
+          <div class="water-panel">
+            <div class="water-panel__top">
+              <span>آب مصرفی</span>
+              <span class="mono orange-text"><span id="waterCount">0</span> / 10</span>
             </div>
-            <div class="btn-row">
-              <button type="button" id="waterAdd" class="btn btn--primary btn--sm">+ ۱ لیوان</button>
-              <button type="button" id="waterSub" class="btn btn--secondary btn--sm">- ۱</button>
+            <div class="water-bar"><div class="water-fill" id="waterFill"></div></div>
+            <div class="btn-group">
+              <button type="button" id="waterAdd" class="btn btn--glow btn--sm">+ ۱ لیوان</button>
+              <button type="button" id="waterSub" class="btn btn--subtle btn--sm">- ۱</button>
             </div>
           </div>
 
-          <p class="muted small note-box">نکته جذب آهن: چای، قهوه و لبنیات زیاد را ۱ تا ۲ ساعت از زمان وعده اصلی و مکمل فاصله بدهید.</p>
+          <p class="tiny-note">چای، اسپرسو و لبنیات زیاد را ۱ تا ۲ ساعت از وعده اصلی و مکمل آهن فاصله دهید.</p>
         </div>
       </div>
     </section>
 
-    <!-- Local Personal Progress Tracker (Browser Only) -->
+    <!-- Local Browser Tracker -->
     <section id="tracker" class="section">
-      <div class="section__head">
+      <div class="sec-head">
         <div>
-          <span class="eyebrow">فقط روی مرورگر گوشی/سیستم شما</span>
-          <h2 class="section__title">ثبت وزن ناشتا، دور کمر و یادداشت شخصی</h2>
+          <span class="tag">PRIVATE IN BROWSER</span>
+          <h2 class="sec-title">ثبت وزن و نمودار شخصی</h2>
         </div>
+        <span class="counter mono" id="logCountBadge">0 رکورد</span>
       </div>
 
-      <div class="tracker-grid">
-        <form id="logForm" class="panel form-panel">
-          <h3 class="card-title">ثبت اندازه‌گیری جدید</h3>
-          <div class="field-row">
-            <label class="field">
+      <div class="split-grid">
+        <form id="logForm" class="card form-card">
+          <div class="inputs-3">
+            <label class="inp-wrap">
               <span>تاریخ</span>
               <input type="date" id="logDate" required />
             </label>
-            <label class="field">
-              <span>وزن ناشتا (kg)</span>
-              <input type="number" id="logWeight" step="0.1" min="35" max="250" placeholder="مثلاً 80.0" required />
+            <label class="inp-wrap">
+              <span>وزن (kg)</span>
+              <input type="number" id="logWeight" step="0.1" min="35" max="250" placeholder="80.0" required />
             </label>
-            <label class="field">
-              <span>دور کمر ناشتا (cm)</span>
+            <label class="inp-wrap">
+              <span>دور کمر (cm)</span>
               <input type="number" id="logWaist" step="0.5" min="45" max="180" placeholder="اختیاری" />
             </label>
           </div>
-          <label class="field">
-            <span>یادداشت کوتاه (خواب، انرژی، پیاده‌روی)</span>
-            <input type="text" id="logNote" maxlength="140" placeholder="مثلاً خواب ۷.۵ ساعت، تمرین A خوب بود" />
+          <label class="inp-wrap">
+            <span>یادداشت</span>
+            <input type="text" id="logNote" maxlength="120" placeholder="خواب، انرژی یا وضعیت تمرین" />
           </label>
-          <div class="btn-row">
-            <button type="submit" class="btn btn--primary">ذخیره در مرورگر</button>
-            <button type="button" id="exportLocalBtn" class="btn btn--secondary">خروجی JSON</button>
-            <button type="button" id="clearLocalBtn" class="btn btn--ghost">پاک کردن داده‌ها</button>
+          <div class="btn-group">
+            <button type="submit" class="btn btn--glow">ذخیره</button>
+            <button type="button" id="exportLocalBtn" class="btn btn--subtle">خروجی JSON</button>
+            <button type="button" id="clearLocalBtn" class="btn btn--ghost">پاک‌سازی</button>
           </div>
         </form>
 
-        <div class="panel">
-          <div class="panel__top">
-            <h3 class="card-title">روند وزن ثبت‌شده شما</h3>
-            <span class="mono badge" id="logCountBadge">0 رکورد</span>
+        <div class="card">
+          <div id="chartContainer" class="chart-area">
+            <p class="muted small">هنوز وزنی ثبت نشده است.</p>
           </div>
-          <div id="chartContainer" class="chart-box">
-            <p class="muted small">هنوز وزنی در حافظه مرورگر ثبت نشده است. اولین عدد را وارد کنید تا نمودار رسم شود.</p>
-          </div>
-          <ul id="logHistoryList" class="history-list"></ul>
+          <ul id="logHistoryList" class="history"></ul>
         </div>
       </div>
     </section>
@@ -233,22 +231,20 @@
 
   <footer class="footer">
     <div class="wrap footer__inner">
-      <p class="muted small">PTCoach Mobile Companion • داده‌های ثبت‌شده فقط در <code>localStorage</code> مرورگر شما نگهداری می‌شوند.</p>
-      <p class="muted small">منابع تصاویر حرکات: Wikimedia Commons (CC / Public Domain) • لینک‌های ویدیویی آموزشی از YouTube.</p>
+      <span>PTCoach • ذخیره اختصاصی در حافظه مرورگر (`localStorage`)</span>
+      <span>لینک‌های آموزش حرکات: WeightTraining.Guide &amp; ExRx / YouTube</span>
     </div>
   </footer>
 
-  <!-- Mobile Bottom Quick Bar -->
-  <nav class="bottom-bar" aria-label="منوی سریع موبایل">
-    <a href="#session-a" class="bottom-bar__item">جلسه A</a>
-    <a href="#session-b" class="bottom-bar__item">جلسه B</a>
-    <a href="#nutrition" class="bottom-bar__item">تغذیه</a>
-    <a href="#tracker" class="bottom-bar__item">ثبت وزن</a>
-    <button type="button" id="bottomTopBtn" class="bottom-bar__item bottom-bar__btn">بالا ↑</button>
+  <nav class="dock" aria-label="دسترسی سریع موبایل">
+    <a href="#session-a" class="dock__item">جلسه A</a>
+    <a href="#session-b" class="dock__item">جلسه B</a>
+    <a href="#nutrition" class="dock__item">تغذیه</a>
+    <a href="#tracker" class="dock__item">ثبت وزن</a>
+    <button type="button" id="bottomTopBtn" class="dock__item dock__top">بالا ↑</button>
   </nav>
 
-  <!-- Floating Scroll-To-Top Button -->
-  <button type="button" id="scrollTopBtn" class="scroll-top" aria-label="بازگشت به بالا" title="بازگشت به بالا">↑</button>
+  <button type="button" id="scrollTopBtn" class="fab-top" aria-label="بازگشت به بالا">↑</button>
 
   <script src="app.js"></script>
 </body>

@@ -306,16 +306,15 @@ def test_dashboard_generation_uses_observed_data(tmp_path: Path) -> None:
     assert "scrollIntoView" in (reports_dir / "dashboard.html").read_text(encoding="utf-8")
 
 
-def test_site_exercise_assets_exist_and_no_private_dir_bundled() -> None:
+def test_site_exercise_links_and_zero_inline_images() -> None:
     import re
     repo_root = Path(__file__).resolve().parent.parent
     site_dir = repo_root / "site"
-    assert (site_dir / "index.html").is_file()
+    html = (site_dir / "index.html").read_text(encoding="utf-8")
     assert (site_dir / "styles.css").is_file()
     app_js = (site_dir / "app.js").read_text(encoding="utf-8")
-    imgs = re.findall(r'img:\s*"(assets/exercises/[^"]+)"', app_js)
-    assert len(imgs) == 12
-    for rel in imgs:
-        asset = site_dir / rel
-        assert asset.is_file() and asset.stat().st_size > 0, f"Missing exercise asset: {rel}"
+    assert "<img" not in html and "<img" not in app_js
+    assert not (site_dir / "assets" / "exercises").exists()
+    guides = re.findall(r'guideUrl:\s*"(https://weighttraining\.guide/exercises/[^"]+)"', app_js)
+    assert len(guides) == 12
     assert not (site_dir / "private").exists()

@@ -6,7 +6,7 @@ User communication is in Persian (Farsi); technical artifacts are in English.
 
 ## Current status
 - Phase 0–3: Complete (`MohamadHoseinSabour/PTCoach` verified Private; all 8 assessment categories sufficiently assessed in `private/`).
-- Phase 4–5: Active plans `fp-v3`, `np-v4`, and `wp-v2` stored in `private/`; mobile-first static companion web app (`site/`) added with zero PHI, `localStorage` persistence, quick section shortcuts, scroll-to-top, and 12 verified Wikimedia Commons exercise images.
+- Phase 4–5: Active plans `fp-v3`, `np-v4`, and `wp-v2` stored in `private/`; minimal Obsidian-Dark + Ember-Orange mobile-first companion web app (`site/`) built with zero PHI, `localStorage` persistence, quick section shortcuts, scroll-to-top, and verified `WeightTraining.Guide` + YouTube tutorial links (zero inline exercise images).
 - Phase 6 (Continuous improvement): Ready for Week 1 gym calibration and 2–3 week review cycle.
 
 ## Stack
