@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07 — Redesign GitHub README and add README maintenance rule
+- Redesigned `README.md` with shields.io badges, Mermaid architecture flowchart, skill manifest table, repository tree, and quick-start verification commands (zero PHI).
+- Added mandatory `README.md` synchronization rule to `AGENTS.md` and `TODO.md` for future technical updates.
+
 ## 2026-12-07 — Revise nutrition plan to v2 preserving v1 history
 - Refined plateau hypothesis and versioned the local nutrition plan to v2 (`private/nutrition/plans/np-v2.json`, preserving v1) without modifying non-sensitive repository boundaries.
 

@@ -15,6 +15,7 @@ At the beginning of every session:
 - All user-facing communication MUST be in natural, clear **Persian (Farsi)** using **metric units** (kg, cm, kcal).
 - Source code, schemas, technical documentation, filenames, and Git commit messages MUST be in **English**.
 - Commit messages must NEVER contain personal health measurements, diagnoses, medications, or sensitive identifiers.
+- Whenever technical architecture, modules, skills, schemas, or project workflows change, keep `README.md` updated alongside `PROJECT_MEMORY.md` and `CHANGELOG.md` (strictly without personal health data).
 
 ## Single Source of Truth
 - **Authoritative history**: Canonical JSONL event logs (`private/events/`) and versioned plan definitions (`private/nutrition/plans/`, `private/training/plans/`).
