@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-07 — Adapt nutrition plan to accessible everyday staples (np-v4)
+- Updated local nutrition plan to `np-v4` (preserving `np-v1`..`np-v3`) using accessible household staples and stricter weekly calorie-leak controls, and regenerated `private/reports/` (gitignored).
+
 ## 2026-12-07 — Adapt fasting and nutrition plans to structured 16:8 (fp-v3, np-v3)
 - Updated local fasting protocol to `fp-v3` and nutrition plan to `np-v3` (preserving `fp-v1`/`fp-v2` and `np-v1`/`np-v2` history) and regenerated local reports in `private/reports/` (gitignored).
 
