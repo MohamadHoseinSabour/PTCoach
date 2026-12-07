@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-07 — Adapt fasting and nutrition plans to structured 16:8 (fp-v3, np-v3)
+- Updated local fasting protocol to `fp-v3` and nutrition plan to `np-v3` (preserving `fp-v1`/`fp-v2` and `np-v1`/`np-v2` history) and regenerated local reports in `private/reports/` (gitignored).
+
 ## 2026-12-07 — Audit plans and upgrade workout plan to solo-safe v2
 - Audited nutrition, workout, and tracking workflow; preserved `wp-v1` and upgraded local workout plan to `wp-v2` (solo-safe machines/dumbbells/cables without barbell bench press or deadlifts).
 - Added local Persian quick-reference sheet under `private/reports/current-plan-fa.md` (gitignored).

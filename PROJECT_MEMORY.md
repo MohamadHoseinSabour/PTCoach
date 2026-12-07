@@ -6,7 +6,7 @@ User communication is in Persian (Farsi); technical artifacts are in English.
 
 ## Current status
 - Phase 0–3: Complete (`MohamadHoseinSabour/PTCoach` verified Private; all 8 assessment categories sufficiently assessed in `private/`).
-- Phase 4–5: Completed comprehensive plan & workflow review; upgraded workout plan to solo-safe `wp-v2` (preserving `wp-v1`), maintained `np-v2` + `fp-v2`, and generated local Persian cheat sheet & SVG dashboard in `private/reports/`.
+- Phase 4–5: Updated active protocol to structured 16:8 IF (`fp-v3`) + matched meal plan (`np-v3`, preserving `np-v1`/`np-v2` and `fp-v1`/`fp-v2`) alongside solo-safe `wp-v2` in `private/`; local Persian plan & HTML/Markdown dashboards updated in `private/reports/`.
 - Phase 6 (Continuous improvement): Ready for Week 1 gym calibration and 2–3 week review cycle.
 
 ## Stack
